@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>아침 종합 보고서 · 11/30(월)</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>/*
+ * Hoin Design Tokens — 룩(look) 층
+ *
+ * 이 파일은 세 프로젝트가 **똑같이** 가져간다. 라운드·그림자·헤어라인·폰트,
+ * 그리고 "면이 몇 단계인가" 같은 구조가 여기 있다.
+ *
+ * 색의 실제 값은 여기 없다. 아래 --hoin-* 색 슬롯은 전부
+ *   var(--hoin-palette-XXX, 기본값)
+ * 형태라서, 팔레트 파일이 --hoin-palette-* 를 정의하면 그쪽이 이긴다.
+ * 팔레트를 안 넣으면 기본값(다크 보라)으로 돈다.
+ *
+ *   @import "tokens.css";   ← 룩 (공통, 이 저장소)
+ *   @import "palette.css";  ← 색 (그 앱 저장소가 소유한다)
+ *
+ * 두 파일의 import 순서는 상관없다 — fallback 방식이라 순서에 의존하지 않는다.
+ * 적용법은 design-system/README.md 참고.
+ */
+
+:root {
+  /* ── 면 (어두운 바닥 → 위로 올라올수록 밝은 다크 기준 4단계) ── */
+  --hoin-bg: var(--hoin-palette-bg, #09090b);               /* 페이지 바닥 */
+  --hoin-panel: var(--hoin-palette-panel, #131316);         /* 패널 · 레일 */
+  --hoin-surface: var(--hoin-palette-surface, #18181b);     /* 카드 */
+  --hoin-surface-2: var(--hoin-palette-surface-2, #1f1f23); /* 컨트롤 배경 */
+  --hoin-nested: var(--hoin-palette-nested, #111113);       /* 카드 안에 얹는 면 */
+
+  /* ── 선 ─────────────────────────────────────────────────── */
+  --hoin-border: var(--hoin-palette-border, #27272a);
+  --hoin-border-dim: var(--hoin-palette-border-dim, #3f3f46);
+  /* 면 위에 얹는 1px. 단색 border보다 면이 덜 갈라져 보인다.
+     밝은 배경 팔레트는 반드시 어두운 쪽으로 덮어쓸 것 — 흰색 알파는 안 보인다 */
+  --hoin-hairline: var(--hoin-palette-hairline, rgba(255, 255, 255, .055));
+
+  /* ── 글자 ───────────────────────────────────────────────── */
+  --hoin-text: var(--hoin-palette-text, #e4e4e7);
+  --hoin-text-dim: var(--hoin-palette-text-dim, #a1a1aa);
+  --hoin-text-muted: var(--hoin-palette-text-muted, #71717a);
+  --hoin-text-faint: var(--hoin-palette-text-faint, #52525b);
+
+  /* ── 강조 ───────────────────────────────────────────────── */
+  --hoin-accent: var(--hoin-palette-accent, #a78bfa);              /* 아이콘 · 테두리 */
+  --hoin-accent-text: var(--hoin-palette-accent-text, #c4b5fd);    /* 강조 글자 */
+  --hoin-accent-strong: var(--hoin-palette-accent-strong, #a855f7);/* 채운 버튼 */
+  --hoin-accent-deep: var(--hoin-palette-accent-deep, #7c3aed);    /* 그라데이션 끝 */
+  --hoin-accent-soft: var(--hoin-palette-accent-soft, rgba(167, 139, 250, .13));
+  --hoin-on-accent: var(--hoin-palette-on-accent, #ffffff);
+
+  /* ── 상태 (-soft = 배경용, on- = 그 색 위에 얹는 글자색) ──── */
+  --hoin-success: var(--hoin-palette-success, #4ade80);
+  --hoin-success-soft: var(--hoin-palette-success-soft, rgba(74, 222, 128, .12));
+  --hoin-on-success: var(--hoin-palette-on-success, #052e16);
+
+  --hoin-warning: var(--hoin-palette-warning, #f59e0b);
+  --hoin-warning-soft: var(--hoin-palette-warning-soft, rgba(245, 158, 11, .1));
+  --hoin-on-warning: var(--hoin-palette-on-warning, #1c1300);
+
+  --hoin-danger: var(--hoin-palette-danger, #ef4444);
+  --hoin-danger-soft: var(--hoin-palette-danger-soft, rgba(239, 68, 68, .1));
+  --hoin-on-danger: var(--hoin-palette-on-danger, #450a0a);
+
+  /* ── 여기서부터가 "룩". 팔레트가 바뀌어도 그대로 간다 ─────── */
+
+  /* 라운드 */
+  --hoin-radius-sm: 10px;   /* 칩 · 작은 버튼 */
+  --hoin-radius-md: 14px;   /* 카드 안의 항목 */
+  --hoin-radius-lg: 18px;   /* 카드 · 섹션 */
+  --hoin-radius-xl: 20px;   /* 패널 · 레일 같은 큰 면 */
+  --hoin-radius-pill: 100px;
+
+  /* 그림자 — 형태(번짐·거리)는 공통, 색조만 팔레트가 정한다 */
+  --hoin-shadow-tint: var(--hoin-palette-shadow-tint, rgba(0, 0, 0, .45));
+  --hoin-shadow-card: 0 10px 30px var(--hoin-shadow-tint);
+  --hoin-shadow-accent: 0 6px 18px color-mix(in oklab, var(--hoin-accent-deep) 40%, transparent);
+  --hoin-glow-accent: 0 0 16px color-mix(in oklab, var(--hoin-accent) 30%, transparent);
+
+  /* 강조 그라데이션 — 각도는 공통, 색은 팔레트를 탄다 */
+  --hoin-gradient-accent: linear-gradient(150deg, var(--hoin-accent-strong), var(--hoin-accent-deep));
+
+  /* 타이포 */
+  --hoin-font-sans: var(--hoin-palette-font-sans,
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', system-ui, sans-serif);
+  --hoin-font-mono: var(--hoin-palette-font-mono,
+    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', monospace);
+}
+
+/*
+ * 간격 스케일은 일부러 없다 — Tailwind 앱엔 이미 있고, 바닐라 쪽은 4의 배수로 충분하다.
+ * 라이트 테마는 팔레트 파일로 만든다 (palettes/_template.css 참고).
+ */
+
+/* 폰(기본) → 700px 태블릿(카드 3열·기사 모두 펼침) → 900px 기사 3열 → 1100px 데스크톱(머리 한 줄·보험 AI 카드:맵 = 2:1) */
+:root { --hoin-palette-bg: #eceef2; --hoin-palette-surface: #ffffff; --hoin-palette-text: #16191f; --hoin-palette-text-dim: #4f5662;
+  --hoin-palette-hairline: rgba(0, 0, 0, .06); --hoin-palette-shadow-tint: rgba(20, 25, 35, .08);
+  --s-red: #d9473e; --s-ochre: #e7a521; --s-blue: #1d3b63; --s-teal: #13897c; --s-ink: #16191f; --s-grey: #9aa1ab;
+  --s-on: #ffffff; --s-pilot: #f3c24a; --s-plan: #0c5c53; --s-track: rgba(255, 255, 255, .18);
+  --gut: 16px; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--hoin-bg); color: var(--hoin-text); font-family: "Noto Sans KR", var(--hoin-font-sans);
+  font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 1200px; margin: 0 auto; padding: 22px var(--gut) 40px; display: grid; gap: 22px; }
+main > *, section { min-width: 0; }  /* 가로 넘김 줄이 페이지 폭을 밀어내지 않게 */
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--s-blue); outline-offset: 2px; }
+h5 { margin: 0 0 10px; font-size: 17px; font-weight: 900; }
+
+/* 머리 */
+.top { display: grid; gap: 12px; }
+.hello small { color: var(--hoin-text-dim); font-weight: 500; font-size: 13px; }
+.hello h1 { margin: 0; font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+.rings { display: flex; gap: 14px; padding: 8px 6px 6px; margin: 0 calc(-1 * var(--gut)); padding-left: var(--gut); overflow-x: auto; }
+.ring { display: grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--hoin-text-dim); font-weight: 500; flex: none; }
+.ring b { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-family: "Black Han Sans", sans-serif;
+  font-weight: 400; font-size: 23px; color: var(--hoin-text); background: var(--hoin-surface); box-shadow: 0 0 0 3px var(--hoin-bg), 0 0 0 5.5px var(--rc); }
+.ring.blue { --rc: var(--s-blue); } .ring.red { --rc: var(--s-red); } .ring.ochre { --rc: var(--s-ochre); } .ring.teal { --rc: var(--s-teal); }
+
+/* 핵심 3장 · 진행 사건: 폰에선 옆으로 넘김 */
+.tops, .flows { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut) 6px; scroll-padding-left: var(--gut); }
+.tops::-webkit-scrollbar, .flows::-webkit-scrollbar { display: none; }
+.tops > *, .flows > * { scroll-snap-align: start; flex: none; }
+.big { width: min(300px, 80vw); min-height: 300px; border-radius: var(--hoin-radius-xl); padding: 18px; color: #fff; display: flex; flex-direction: column; gap: 8px; }
+.big .k { font-size: 12px; font-weight: 700; letter-spacing: .04em; opacity: .9; }
+.big .num { font-family: "Black Han Sans", sans-serif; font-size: 62px; line-height: 1; margin-top: auto; letter-spacing: -.02em; }
+.big .num small { font-size: 24px; }
+.big .num-gap { margin-top: auto; }
+.big .t { font-weight: 700; font-size: 17px; line-height: 1.35; }
+.big .s { font-size: 12.5px; opacity: .88; }
+.big.red { background: var(--s-red); } .big.ochre { background: var(--s-ochre); color: #1d1606; } .big.blue { background: var(--s-blue); }
+.flow { width: 236px; background: var(--hoin-surface); border-radius: var(--hoin-radius-lg); padding: 14px; display: grid; gap: 8px; align-content: start; }
+.flow b { font-size: 14.5px; }
+.flow ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: s; }
+.flow li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; font-size: 13px; color: var(--hoin-text-dim); align-items: start; }
+.flow li::before { counter-increment: s; content: counter(s); width: 20px; height: 20px; border-radius: 50%; background: var(--hoin-bg);
+  display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--hoin-text); }
+.flow li:last-child::before { background: var(--s-ink); color: #fff; }
+.flow li a { text-decoration: underline; text-decoration-color: var(--s-grey); text-underline-offset: 3px; }
+.flow li a:hover { color: var(--hoin-text); }
+.flow li small { font-size: 11.5px; color: var(--s-teal); font-weight: 700; }
+
+/* 기사 */
+.news { display: grid; gap: 22px; align-items: start; }
+/* 보험 AI: 폰에선 카드 옆으로 넘김 + 맵 카드 아래 */
+.ins-row { display: grid; gap: 12px; }
+.ins-cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut) 4px; scroll-padding-left: var(--gut); }
+.ins-cards::-webkit-scrollbar { display: none; }
+.ins-card { flex: none; scroll-snap-align: start; width: min(250px, 72vw); min-height: 168px; background: var(--hoin-surface); border-radius: var(--hoin-radius-lg);
+  padding: 14px; display: flex; flex-direction: column; gap: 6px; border-top: 5px solid var(--s-teal); }
+.ins-card .tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--s-teal); border-radius: var(--hoin-radius-pill); padding: 2px 9px; }
+.ins-card b { font-size: 15.5px; line-height: 1.4; }
+.ins-card small { color: var(--hoin-text-dim); font-size: 13px; }
+.ins-card .out { margin-top: auto; font-size: 12px; color: var(--s-teal); font-weight: 700; }
+a.ins-card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.none { margin: 0; color: var(--hoin-text-dim); }
+.feed { display: grid; gap: 8px; }
+.fi { background: var(--hoin-surface); border-radius: var(--hoin-radius-md); padding: 12px 14px; display: grid; grid-template-columns: 6px 1fr; gap: 0 12px; min-height: 44px; }
+.fi::before { content: ""; border-radius: 3px; background: var(--fc); }
+a.fi:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.fi b { display: block; font-size: 15px; line-height: 1.4; }
+.fi small { color: var(--hoin-text-dim); font-size: 12.5px; }
+.fi.red { --fc: var(--s-red); } .fi.ochre { --fc: var(--s-ochre); } .fi.blue { --fc: var(--s-blue); }
+.fi.ink { --fc: var(--s-ink); } .fi.grey { --fc: var(--s-grey); } .fi.teal { --fc: var(--s-teal); }
+/* 폰: 개인정보·IT 보안은 버튼 뒤로. 스크립트가 없으면 그냥 다 보인다 */
+.js .more-sec { display: none; }
+.js.show-more .more-sec { display: block; }
+.more-btn { display: none; }
+.js .more-btn { display: flex; }
+.all { width: 100%; align-items: center; justify-content: center; background: var(--s-ink); color: #fff; font: inherit; font-weight: 700; border: 0;
+  border-radius: var(--hoin-radius-pill); min-height: 48px; cursor: pointer; }
+
+/* 맵 카드 */
+.ai { background: var(--s-teal); color: #fff; border-radius: var(--hoin-radius-xl); padding: 16px; display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; }
+.ai > span { display: grid; gap: 4px; }
+.ai .h { font-size: 17px; font-weight: 900; }
+.ai .p { font-size: 13px; opacity: .95; }
+.ai .dim { opacity: .8; font-size: 12px; }
+.ai .lg { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+.ai .lg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.ai .lg .on { background: var(--s-on); } .ai .lg .pi { background: var(--s-pilot); } .ai .lg .pl { background: var(--s-plan); }
+.ai circle { fill: none; }  /* SVG 원 기본 채움(검정)을 끈다 */
+.dn { fill: #fff; font-family: "Black Han Sans", sans-serif; font-size: 26px; }
+.dl { fill: #fff; font-size: 10.5px; opacity: .85; }
+
+/* JSON이 깨진 날의 글 형식 */
+.card { background: var(--hoin-surface); border-radius: var(--hoin-radius-lg); padding: 16px 18px; }
+.card h2 { margin: 0 0 8px; font-size: 17px; } .card h3 { margin: 14px 0 6px; font-size: 14px; }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; } .card a { text-decoration: underline; }
+.foot { text-align: center; font-size: 12px; color: var(--hoin-text-dim); margin: 0; }
+
+/* 태블릿 */
+@media (min-width: 700px) {
+  :root { --gut: 28px; }
+  main { gap: 28px; padding-top: 32px; }
+  .tops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; }
+  .big { width: auto; min-height: 250px; }
+  .big .num { font-size: clamp(44px, 5.4vw, 64px); }
+  .flows { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); overflow: visible; margin: 0; padding: 0; }
+  .flow { width: auto; }
+  .js .more-sec { display: block; }  /* 태블릿부터는 공간이 있어 버튼 없이 다 펼친다 */
+  .more-row { display: none; }
+  .ins-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; }
+  .ins-card { width: auto; }
+}
+@media (min-width: 900px) { .news { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 데스크톱: 머리 한 줄, 기사 3열 모두 펼침 */
+@media (min-width: 1100px) {
+  .top { grid-template-columns: 1fr auto; align-items: end; }
+  .rings { margin: 0; padding: 8px 6px 6px; overflow: visible; }
+  .ring b { width: 72px; height: 72px; font-size: 28px; }
+  .ring { font-size: 13px; }
+  .ins-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; }
+  .ins .ai { grid-template-columns: 1fr; justify-items: center; text-align: center; align-content: center; }
+  .ins .ai .lg { justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) { .tops, .flows { scroll-behavior: smooth; } }
+</style></head>
+<body><main>
+<header class="pad hello"><h1>아침 종합 보고서 · 11/30(월)</h1></header><section class="card"><p>{&quot;top3&quot;:[{&quot;category&quot;:&quot;개인정보&quot;,&quot;type&quot;:&quot;유출&quot;,&quot;label&quot;:&quot;유출 · 당국 조사&quot;,&quot;num&quot;:&quot;2만2473&quot;,&quot;unit&quot;:&quot;건&quot;,&quot;title&quot;:&quot;알바몬 이력서 정보 2만2473건 유출&quot;,&quot;sub&quot;:&quot;개인정보보호위 조사 착수&quot;,&quot;outlet&quot;:&quot;JTBC&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zMVo0TVJaSXFleHVBaHhtNlNDNHdzSWpsNVZsY3lfSW1NOE9RMzhtVTlWTUhqa2lFV095bU9fV0VsX3lHeTFvcnAxaG1HaFZEOVJ6VQ?oc=5&quot;},{&quot;category&quot;:&quot;금융&quot;,&quot;type&quot;:&quot;후속&quot;,&quot;label&quot;:&quot;증권 · 전산장애&quot;,&quot;num&quot;:&quot;&quot;,&quot;unit&quot;:&quot;&quot;,&quot;title&quot;:&quot;KRX 애프터마켓 앞 증권사 전산장애&quot;,&quot;sub&quot;:&quot;장애 범위·원인 미확인&quot;,&quot;outlet&quot;:&quot;뉴스통&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiyAFBVV95cUxQME5HRGRvS2s2dmRmTjQycXpPTEV2eHVsbFFDcmdVa1hyVlpoeEJKQjY3RmM3SEJLeVBfTXlRaXhCczdHVWVwUVBrb2lJR2xQNUlrT2diTnJxYVJ1Zm03WnpnLTlUb283YnRuaE9QTl9zYzVOc3FjcGhXWElEUEVxLU85Sng4YWZNZ3pXM0p3WlFWQ3F4ZTFjRTBTX2pkS3YyZ1JpWUFGd3V1dXJRTXFuUHRRdWlTekE0dEVBSlFKeG55N0lPT2pRRA?oc=5&quot;},{&quot;category&quot;:&quot;개인정보&quot;,&quot;type&quot;:&quot;후속&quot;,&quot;label&quot;:&quot;해킹 · 서비스 재개&quot;,&quot;num&quot;:&quot;&quot;,&quot;unit&quot;:&quot;&quot;,&quot;title&quot;:&quot;다나와 해킹 후 회원정보 유출 확인&quot;,&quot;sub&quot;:&quot;중단 서비스 순차 재개&quot;,&quot;outlet&quot;:&quot;IT조선&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMicEFVX3lxTE5PdXdzakdIa0sxNlo4RVpFaGEwU1Z1QU55bGM3WmtpX21BVnJVTF9VZGw1T0MwUGs0M2l0NG9oWUpCSHQwSTJVOGh0MlFMZ2dIM0RubHpmUFBEQ3FvWHFBME1Jclc0V0pxbVhLMGwyRlHSAXRBVV95cUxOemRrendnNTh1aVhYTHh5c3lNMzJ2dWpsMXpsMGZ5WTQ5Qlo0VTJvSDduenJGbndKUXdoMnVrc0k4TWw1Qm9FQVN0blgwQzd4ektaeGxkWHZ1WjRFMmtUOHkyRnBnZG5pSHBvNk9hdHFzSXFNZQ?oc=5&quot;}],&quot;tracking&quot;:[{&quot;title&quot;:&quot;다나와 해킹&quot;,&quot;steps&quot;:[{&quot;text&quot;:&quot;침해 뒤 조회 재개&quot;,&quot;outlet&quot;:&quot;조선일보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMigwFBVV95cUxNSVhNYUhoRlRBSGRqVXBLNFpFekRPaVRIVjNmMDdmVlJrQmVLVlZlNVZRNkN1TTZja2h6cG9qUzhlZVg4OWhTXy0yaEMtckxURkFMTk1MN2hBR0FoQ1d3TDUtYnhLcDBEcHB3WVM1aHBUc3ZSVF9jX25nT3luaDFKSUl5MA?oc=5&quot;},{&quot;text&quot;:&quot;유출 확인·서비스 재개&quot;,&quot;outlet&quot;:&quot;IT조선&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMicEFVX3lxTE5PdXdzakdIa0sxNlo4RVpFaGEwU1Z1QU55bGM3WmtpX21BVnJVTF9VZGw1T0MwUGs0M2l0NG9oWUpCSHQwSTJVOGh0MlFMZ2dIM0RubHpmUFBEQ3FvWHFBME1Jclc0V0pxbVhLMGwyRlHSAXRBVV95cUxOemRrendnNTh1aVhYTHh5c3lNMzJ2dWpsMXpsMGZ5WTQ5Qlo0VTJvSDduenJGbndKUXdoMnVrc0k4TWw1Qm9FQVN0blgwQzd4ektaeGxkWHZ1WjRFMmtUOHkyRnBnZG5pSHBvNk9hdHFzSXFNZQ?oc=5&quot;}]},{&quot;title&quot;:&quot;평강제일교회 해킹&quot;,&quot;steps&quot;:[{&quot;text&quot;:&quot;교인 번호·소속 유출 보도&quot;,&quot;outlet&quot;:&quot;뉴시스&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiYEFVX3lxTFBFcC1NMThZOGdFQXVaLU1fbl9hUkFWV1ZMSHpxZGFGMWQzcmRQeUJCZFUzSktZX2d0eWgwUWZoRU5PdnE4bGg5X0hfdHJLbnBuZkVVcUNnbTJOdHhsSlduNdIBeEFVX3lxTE1IaTl1Y2ROWjc4VkpSWDd3bThuWkJxN0RXNjdjS0pGZm9McGE5bTVTLWI0Zy1OZGNUNmsxUkJyTVh1VW1qeUVYdmVGNlhJbHZfSHRPMWhGSEdqM1BaUm1UbXJrZHVfSGVZZk9xY0xmMkxPSi1TR3h1UA?oc=5&quot;},{&quot;text&quot;:&quot;민감정보 유출 정황&quot;,&quot;outlet&quot;:&quot;기독일보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiV0FVX3lxTE8tcW1veFRpcnJuUktEaHcyTGtXLXNnV0lmNUdsZm4yMkR0Mnl1NUtFeHNpbTg5RExmV19ES2VqRFRTSWRVNHNXYWFhZWFIVy04RGpIRldza9IBXEFVX3lxTE1mSnFpWUxtQzgxWUNvblBiN0FwdkJXTHlCa0ZxT0czbnByRmF6MTlfSUZuN3ZLS0l0U21ValBGZG9KT3otejR5dGtjSTVwMWRIT0g5OEJ0eFlsTXRD?oc=5&quot;}]},{&quot;title&quot;:&quot;순창군립도서관 해킹&quot;,&quot;steps&quot;:[{&quot;text&quot;:&quot;개인정보 7천여 건 확인&quot;,&quot;outlet&quot;:&quot;전북도민일보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMihwFBVV95cUxQV0p6VHg0S1ZrOVZvaDdaY3pRY0RmSDV1X2txM2JhSFNHTmI5eFRhV0xTS0hwQkg1eDN5Y3VCaUxLbU5HVUxyRjgzS29CdGd1Y3F0c1JoYVI1QXZFbmd1bmhGRWt6bDBQTnQ4QVltX0JMU2djNGxjNmNWaHVCRG1ZeHdzek1IeFE?oc=5&quot;},{&quot;text&quot;:&quot;시스템 대응 진행&quot;,&quot;outlet&quot;:&quot;데일리시큐&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMibEFVX3lxTE4tdWpuZVV2Nno1VGtrenpVelY0d2ZiY3ZpMnVXUk1SVzRGMHpvOVBGSEoyeW9GdE9FNFFEZGJseEFKWnc3OGMwNW1jT2lWRnRoLW9IelpsZDFGZXhsUjVIbnlVdU56ZUNmQ3dYLQ?oc=5&quot;}]},{&quot;title&quot;:&quot;IBS 토큰 해킹&quot;,&quot;steps&quot;:[{&quot;text&quot;:&quot;571만 USDT 매도 정황&quot;,&quot;outlet&quot;:&quot;민심뉴스&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMibkFVX3lxTFBFOUlfWjhCaC02YWdYU3ctaDdNS2xiUk1DQTM5M2ZOcDhMSTVVNkVGcEZZNTdqUGJ4WnBGMlViUmdOM05oTHBKOGNzQ1hrTm9LWkF1em4xMWlqRV9GNDlzWUItU3I5YnRGYkFZLWpn?oc=5&quot;},{&quot;text&quot;:&quot;571만달러 피해 보도&quot;,&quot;outlet&quot;:&quot;FinanceFeeds&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMigAFBVV95cUxQc2hsQTdTaWFwTXBFTnZZci1iU3dSQWFpc05fQVJZazJMSGh5RlcxVHlUNWdlajlCMi1FTG8wM2tPbzNFY0RRSmxiUms0NE5Ec0NUZFpOeHc3SUVxaUtTalVTMzdkQWpKNGdwUXhxcEdWMkh1Mjc5NTZUaG0tZUVqQQ?oc=5&quot;}]}],&quot;sections&quot;:{&quot;금융&quot;:[{&quot;type&quot;:&quot;동향&quot;,&quot;title&quot;:&quot;증권사 금융사고 지난해 207억원&quot;,&quot;sub&quot;:&quot;고객자금 편취·직원 배임 보도&quot;,&quot;outlet&quot;:&quot;쿠키뉴스&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiY0FVX3lxTE5wenpJUjVlNXoxQks3MXBKWVNXN1R5Y0pxYW9HUWxtLWR1SlBpYm95dDJQMDJQaHJBaURkUTB4c3NxWm81ZGFISDlFMm5QNjFVNXVWZm9FdGE2dEVueEJnS0dGOA?oc=5&quot;},{&quot;type&quot;:&quot;동향&quot;,&quot;title&quot;:&quot;기업은행·4대 은행 보안 대응 강화&quot;,&quot;sub&quot;:&quot;기업은행 모의해킹 긴급 확대&quot;,&quot;outlet&quot;:&quot;이투데이&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiVEFVX3lxTE5lVTJzZXE3T2U2YjFXaGNjQm1pRHg0ckFPS3FJa0dzdV9KYTZvR0Q4UlI2RmtGX3B4RkNvb1ZiZ0U3WmJCSXJfUnFELVExLUFxV0VKZA?oc=5&quot;},{&quot;type&quot;:&quot;제도&quot;,&quot;title&quot;:&quot;금감원 ELS·PB 영업행태 점검&quot;,&quot;sub&quot;:&quot;AI 기반 해킹위협 관리 검토&quot;,&quot;outlet&quot;:&quot;이데일리&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMigAFBVV95cUxPbFV3SFg0U25rbWxGYUpnSGxBeERWbzl6T2JkRjV5RzVYZTIzVFQ0amhMRG0zcVJYamx5MldkNUU1WnBGNnctNFgyTkI4Vy1MOTFyR2J2N3ZXN1cyaEE1cHlQNDB2YVF6QU51R0dtbHp4YW5Mcjd5NkJFb2twWmxaTA?oc=5&quot;},{&quot;type&quot;:&quot;후속&quot;,&quot;title&quot;:&quot;저축은행 CISO 강화·매뉴얼 마련&quot;,&quot;sub&quot;:&quot;대규모 유출 뒤 대응&quot;,&quot;outlet&quot;:&quot;머니투데이&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMicEFVX3lxTFBrUVpjekNNaTBhX0N2TGxoQUFNZ01UdnJ5UDB1U3NwWGZPU3pZR0VweFRnUmJjVzQ3TW12Y3ZnUXY5amhpMkl6RS1HTVNCVEJfY2hxUlUtSjRZUzFCbXRvaVlsTFBWTjJueXltMEhkNTnSAXBBVV95cUxQa1FaY3pDTWkwYV9DdkxsaEFBTWdNVHZyeVAwdVNzcFhmT1N6WUdFcHhUZ1JiY1c0N01tdmN2Z1F2OWpoaTJJekUtR01TQlRCX2NocVJVLUo0WVMxQm10b2lZbExQVk4ybnl5bTBIZDU5?oc=5&quot;}],&quot;개인정보&quot;:[{&quot;type&quot;:&quot;유출&quot;,&quot;title&quot;:&quot;한국전력 개인정보 평문 노출 지적&quot;,&quot;sub&quot;:&quot;주민번호·계좌·카드번호 언급&quot;,&quot;outlet&quot;:&quot;일간투데이&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMia0FVX3lxTE1VQ0RWbEk3UnpPNnhuMkZOZE1PWGdUb01oRU5la1dCLXZQRFZ3VjBiRzZvWkw1c1NCTnUzc2tWRmJDNi1NSmJLR2VNM0VhNjhKYk1nVDVJbGppN0dSWmkwdmx3TnZmRTNaTmFn?oc=5&quot;},{&quot;type&quot;:&quot;유출&quot;,&quot;title&quot;:&quot;순창군립도서관 개인정보 7천여 건 유출&quot;,&quot;sub&quot;:&quot;도서관리시스템 해킹&quot;,&quot;outlet&quot;:&quot;데일리시큐&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMibEFVX3lxTE4tdWpuZVV2Nno1VGtrenpVelY0d2ZiY3ZpMnVXUk1SVzRGMHpvOVBGSEoyeW9GdE9FNFFEZGJseEFKWnc3OGMwNW1jT2lWRnRoLW9IelpsZDFGZXhsUjVIbnlVdU56ZUNmQ3dYLQ?oc=5&quot;},{&quot;type&quot;:&quot;유출&quot;,&quot;title&quot;:&quot;평강제일교회 민감정보 유출 정황&quot;,&quot;sub&quot;:&quot;신앙·건강 관련 정보 포함&quot;,&quot;outlet&quot;:&quot;기독일보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiV0FVX3lxTE8tcW1veFRpcnJuUktEaHcyTGtXLXNnV0lmNUdsZm4yMkR0Mnl1NUtFeHNpbTg5RExmV19ES2VqRFRTSWRVNHNXYWFhZWFIVy04RGpIRldza9IBXEFVX3lxTE1mSnFpWUxtQzgxWUNvblBiN0FwdkJXTHlCa0ZxT0czbnByRmF6MTlfSUZuN3ZLS0l0U21ValBGZG9KT3otejR5dGtjSTVwMWRIT0g5OEJ0eFlsTXRD?oc=5&quot;},{&quot;type&quot;:&quot;유출&quot;,&quot;title&quot;:&quot;칼리지보드 사이버공격 개인정보 노출&quot;,&quot;sub&quot;:&quot;신규 계정 등록 중단&quot;,&quot;outlet&quot;:&quot;Investing.com 한국어&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiakFVX3lxTE0xLUtrOWV3bjhCY283b003QU9QcFkyeE95eVNLZ3lNWG54WDlLNXJoQWVBTTFnLU5wdDYyUXZ0X01rVGlHcTRORGlnWGw4cVdvTFRybVRaYXVleDRvbG1LcU1vQjRsREtCZXc?oc=5&quot;}],&quot;IT 보안&quot;:[{&quot;type&quot;:&quot;후속&quot;,&quot;title&quot;:&quot;인터넷우체국 배달장소 변경 기능 차단&quot;,&quot;sub&quot;:&quot;등기우편 정보유출 통로 지목&quot;,&quot;outlet&quot;:&quot;이데일리&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMigAFBVV95cUxONlk4TF9Icm0wdTRtcDlfalNHZXY4aDJBQXJyeEVlX2QxRFBrXzFEaGpYa3ZHZGNhTVNRaDZqV2RrZTRuRlQwRmlncDM4eDR0Zjl5TzYwQzBURVhLZ2xsVnhQWkxLMndza1Ayd1ZETmluWnVMcnR4cW15cGpHcTNReA?oc=5&quot;},{&quot;type&quot;:&quot;취약점&quot;,&quot;title&quot;:&quot;큐디르·데스크톱OK 설치 파일 변조&quot;,&quot;sub&quot;:&quot;공급망 공격 정황 공개&quot;,&quot;outlet&quot;:&quot;ZDNet Korea&quot;,&quot;url&quot;:&quot;https://zdnet.co.kr/view/?no=20261129155152&quot;},{&quot;type&quot;:&quot;취약점&quot;,&quot;title&quot;:&quot;GL.iNet 라우터·KVM 악성코드 감염&quot;,&quot;sub&quot;:&quot;클라우드 관리 기능 악용 정황&quot;,&quot;outlet&quot;:&quot;보안뉴스&quot;,&quot;url&quot;:&quot;https://www.boannews.com/news/articleView.html?idxno=147477&quot;},{&quot;type&quot;:&quot;동향&quot;,&quot;title&quot;:&quot;KISA 보호나라 신고 시스템 일시 중단&quot;,&quot;sub&quot;:&quot;이메일로 대체 접수&quot;,&quot;outlet&quot;:&quot;데일리시큐&quot;,&quot;url&quot;:&quot;https://www.dailysecu.com/news/articleView.html?idxno=209833&quot;},{&quot;type&quot;:&quot;동향&quot;,&quot;title&quot;:&quot;국내 랜섬웨어 위협 확산&quot;,&quot;sub&quot;:&quot;한국 기업 주요 표적 거론&quot;,&quot;outlet&quot;:&quot;조선일보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMigwFBVV95cUxNQ3RkRUFGMnhpUnJ1a3N0dVdnTDhKT0MwRUZOY1hIT0NSN2tDczBIbWpCc2w4cGtRTUdYZllwMEEwX0R2ZHBfZ1ZkRmI3QVY3ZHhWVnJ2UjBCaS1wejhOekZvQ2dReFRVZTk3RGRMbldpVGpMS05tcERLcFEyTU80R21vZw?oc=5&quot;}]},&quot;insurance&quot;:[{&quot;tag&quot;:&quot;해외&quot;,&quot;title&quot;:&quot;취리히보험그룹, AI 장애 확산 우려&quot;,&quot;sub&quot;:&quot;보험업계 넘어 산업 전반 가능성&quot;,&quot;outlet&quot;:&quot;보험뉴스&quot;,&quot;url&quot;:&quot;https://www.insnews.co.kr/news/articleView.html?idxno=94062&quot;},{&quot;tag&quot;:&quot;제도&quot;,&quot;title&quot;:&quot;AI 서비스 제공자 책임보험 의무화 논의&quot;,&quot;sub&quot;:&quot;배상책임보험 시장 가능성 분석&quot;,&quot;outlet&quot;:&quot;보험신보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMia0FVX3lxTFBVVmM5cWJYQmlWNWtKSGc0cVZHZ29wZ2xvUGRHdzlzX0dzOHlwYTMteElTR0oxY0VJZzVkOTdWQ1gwM3M1U3JqSVR5WDY5UC13N2RsNl9FZnNmVWlJUEpvU212dUFFT1ZwSFFz?oc=5&quot;},{&quot;tag&quot;:&quot;제도&quot;,&quot;title&quot;:&quot;AI보험제 도입 제안 보도&quot;,&quot;sub&quot;:&quot;랜섬웨어 대응 맥락에서 언급&quot;,&quot;outlet&quot;:&quot;매일경제 마켓&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiUkFVX3lxTE1nRFEtSE1vb0UwV2R3ZVQtalM0Z1p3RDQtNk40dkFiRF82RV91WmlKY0dscUE4dm9QWHEyanVxZlp4NE90Qk04RlRfUk50VTFJaWc?oc=5&quot;},{&quot;tag&quot;:&quot;보험사&quot;,&quot;title&quot;:&quot;보험 콜센터 AI 비서 상담 부담 지적&quot;,&quot;sub&quot;:&quot;추가 확인·처리 업무 가능성&quot;,&quot;outlet&quot;:&quot;보험신보&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMia0FVX3lxTE5KUFQwelctUHNnSXNYTDlBbUJhOE9ULWFDbnlLZktLRmlKd1IwUEN0VlVKVE90QnVBOG5acXFWOVVRNlVSek81U2k3bEVMUzE0eTlyaXJYVDJqN2lyc3VsS2I5em85X3ZkbzVZ?oc=5&quot;},{&quot;tag&quot;:&quot;보험사&quot;,&quot;title&quot;:&quot;AI 가상 소비자 모의창구 약관 점검&quot;,&quot;sub&quot;:&quot;운영 주체·도입 단계 미확인&quot;,&quot;outlet&quot;:&quot;패트론타임스&quot;,&quot;url&quot;:&quot;https://news.google.com/rss/articles/CBMiU0FVX3lxTE9YUUtWUkd1eFZ3SUdPVVE3S2d4eTdEaHQtNHZhUGVINHd2U0dRM2ROUTZZcFJmWVZCVzJfbmJWczJkak9jUWstWEs2ZkN1ckhGZVY4?oc=5&quot;}]} }</p></section>
+<p class="foot">언론 보도를 자동으로 정리했습니다 · 아침 종합 보고서 · 11/30(월)</p>
+</main></body></html>
